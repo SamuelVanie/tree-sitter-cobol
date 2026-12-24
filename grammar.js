@@ -7,11 +7,32 @@
 /// <reference types="tree-sitter-cli/dsl" />
 // @ts-check
 
+const keyword = (word) => {
+  return new RustRegex(`(?i)${word}`);
+}
+
 export default grammar({
   name: "cobol",
 
+  supertypes: $ => [
+    $.division,
+  ],
+
+  word: $ => $.identifier,
+
   rules: {
-    // TODO: add the actual grammar rules
-    source_file: $ => "hello"
+    source_file: $ => repeat($.cobol_source_program),
+    
+    division: $ => choice(
+      $.identification_division,
+      $.environment_division,
+      $.data_division,
+      $.procedure_division
+    ),
+
+    cobol_source_program: $ => seq(),
+
+
+    identifier: $ => new RustRegex(`(?u)(?i)[a-z](?:[0-9]*[a-z\-_]*[0-9]*[a-z0-9_]+)?`),
   }
 });
