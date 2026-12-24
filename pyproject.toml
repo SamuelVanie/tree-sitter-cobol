@@ -1,0 +1,30 @@
+[build-system]
+build-backend = "setuptools.build_meta"
+requires = [ "setuptools>=62.4.0", "wheel" ]
+
+[project]
+authors = [ { email = "samuelmichaelvanie@gmail.com", name = "Samuel Michael Vanie" } ]
+classifiers = [
+  "Intended Audience :: Developers",
+  "Topic :: Software Development :: Compilers",
+  "Topic :: Text Processing :: Linguistic",
+  "Typing :: Typed",
+]
+description = "The universal cobol parser"
+keywords = [ "incremental", "parsing", "tree-sitter", "cobol" ]
+license.text = "MIT"
+name = "tree-sitter-cobol"
+readme = "README.md"
+requires-python = ">=3.10"
+version = "0.1.0"
+
+[project.urls]
+Funding = ""
+Homepage = "https://github.com/SamuelVanie/tree-sitter-cobol"
+
+[project.optional-dependencies]
+core = [ "tree-sitter~=0.24" ]
+
+[tool.cibuildwheel]
+build = "cp310-*"
+build-frontend = "build"

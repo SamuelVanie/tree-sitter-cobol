@@ -1,0 +1,42 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "cobol",
+      "camelcase": "Cobol",
+      "title": "Cobol",
+      "scope": "source.cobol",
+      "file-types": [
+        "cob,cbl,cpy"
+      ],
+      "injection-regex": "^cobol$",
+      "class-name": "TreeSitterCobol"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "The universal cobol parser",
+    "authors": [
+      {
+        "name": "Samuel Michael Vanie",
+        "email": "samuelmichaelvanie@gmail.com",
+        "url": ""
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/SamuelVanie/tree-sitter-cobol",
+      "funding": ""
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "java": false,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": true,
+    "zig": false
+  }
+}
