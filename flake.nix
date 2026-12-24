@@ -15,7 +15,7 @@
       in
         {
           devShell = pkgs.mkShell {
-            buildInputs = with pkgs; [ tree-sitter nodejs git ];
+            buildInputs = with pkgs; [ tree-sitter python3 nodejs git ];
             shellHook = ''
             echo "Welcome dear, you've entered the greatest place of the world, you're not a clanker"
             '';
