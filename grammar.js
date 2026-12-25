@@ -11,6 +11,8 @@ const keyword = (word) => {
   return new RustRegex(`(?i)${word}`);
 }
 
+const FREE_FORMAT_DIRECTIVE_STRING = "SOURCE FREE FORMAT";
+
 export default grammar({
   name: "cobol",
 
@@ -18,10 +20,15 @@ export default grammar({
     $.division,
   ],
 
+  extra: $ => [
+    $.source_format_directive,
+  ],
+
   word: $ => $.identifier,
 
   rules: {
     source_file: $ => repeat($.cobol_source_program),
+    source_format_directive: $ => new RustRegex(`(?i)>>[ \\t]*${FREE_FORMAT_DIRECTIVE_STRING.replace(/ /g, '[ \\t]+')}`),
     
     division: $ => choice(
       $.identification_division,
@@ -31,7 +38,6 @@ export default grammar({
     ),
 
     cobol_source_program: $ => seq(),
-
 
     identifier: $ => new RustRegex(`(?u)(?i)[a-z](?:[0-9]*[a-z\-_]*[0-9]*[a-z0-9_]+)?`),
   }
