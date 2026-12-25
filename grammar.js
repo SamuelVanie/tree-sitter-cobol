@@ -20,7 +20,7 @@ export default grammar({
     $.division,
   ],
 
-  extra: $ => [
+  extras: $ => [
     $.source_format_directive,
   ],
 

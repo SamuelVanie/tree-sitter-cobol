@@ -1,0 +1,18 @@
+==============================
+Free source format directive
+==============================
+>>SOURCE FREE FORMAT
+---
+
+(source_file
+  (source_format_directive))
+
+
+===========================
+Free format space separated
+===========================
+>> SOURCE FREE FORMAT
+---
+
+(source_file
+  (source_format_directive))
