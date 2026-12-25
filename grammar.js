@@ -38,8 +38,30 @@ export default grammar({
       $.procedure_division
     ),
 
-    cobol_source_program: $ => seq(),
+    cobol_source_program: $ => seq(
+      $.identification_division,
+    ),
+
+    identification_division: $ => seq(
+      // program_type should probably be here with of course the optional DOT element
+    ),
+
+    program_type: $ => seq(
+      optional($._IS),
+      choice(
+        $._RECURSIVE,
+        $._INITIAL
+      ),
+      optional($._PROGRAM)
+    ),
 
     identifier: $ => new RustRegex(`(?u)(?i)[a-z](?:[0-9]*[a-z\-_]*[0-9]*[a-z0-9_]+)?`),
+
+    // strings
+    _DOT: $ => ".",
+    _IS: $ => keyword("is"),
+    _RECURSIVE: $ => keyword("recursive"),
+    _INITIAL: $ => keyword("initial"),
+    _PROGRAM: $ => keyword("program")
   }
 });
