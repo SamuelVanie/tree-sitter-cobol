@@ -21,6 +21,7 @@ export default grammar({
   ],
 
   extras: $ => [
+    /\s/,
     $.source_format_directive,
   ],
 
