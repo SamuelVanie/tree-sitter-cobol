@@ -1,0 +1,8 @@
+* The official document and the pages
+
+link : [[https://www.ibm.com/docs/en/SS6SG3_6.3.0/pdf/lrmvs.pdf]]
+
+** pages
+
+overrall structure : 110
+identification division : 123
