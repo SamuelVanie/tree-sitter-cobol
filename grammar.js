@@ -17,7 +17,7 @@ export default grammar({
   name: "cobol",
 
   supertypes: $ => [
-    $.division,
+    $._division,
   ],
 
   extras: $ => [
@@ -30,8 +30,8 @@ export default grammar({
   rules: {
     source_file: $ => repeat($.cobol_source_program),
     source_format_directive: $ => new RustRegex(`(?i)>>[ \\t]*${FREE_FORMAT_DIRECTIVE_STRING.replace(/ /g, '[ \\t]+')}`),
-    
-    division: $ => choice(
+
+    _division: $ => choice(
       $.identification_division,
       $.environment_division,
       $.data_division,
@@ -43,7 +43,41 @@ export default grammar({
     ),
 
     identification_division: $ => seq(
-      // program_type should probably be here with of course the optional DOT element
+      field(
+        'header',
+        $.identification_division_header
+      ),
+      optional(
+        field(
+          'program_type',
+          $.program_type
+        )
+      ),
+      optional($._DOT),
+      field(
+        'content',
+        
+      ),
+    ),
+
+    identification_division_header: $ => seq(
+      choice(
+        $._IDENTIFICATION,
+        $._ID
+      ),
+      token(
+        seq(
+          $._DIVISION,
+          $._DOT
+        )
+      ),
+      token(
+        seq(
+          $._PROGRAM_ID,
+          optional($._DOT)
+        )
+      ),
+      field('name', $.identifier)
     ),
 
     program_type: $ => seq(
@@ -62,6 +96,11 @@ export default grammar({
     _IS: $ => keyword("is"),
     _RECURSIVE: $ => keyword("recursive"),
     _INITIAL: $ => keyword("initial"),
-    _PROGRAM: $ => keyword("program")
+    _PROGRAM: $ => keyword("program"),
+    _PROGRAM_ID: $ => keyword("program-id"),
+    _ID: $ => keyword('id'),
+    _IDENTIFICATION: $ => keyword('identification'),
+    _DIVISION: $ => keyword('division'),
+    _END: $ => keyword('end')
   }
 });
